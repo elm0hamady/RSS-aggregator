@@ -18,7 +18,7 @@ func (cfg *apiconfig) authMiddleware(handler authedHandler) http.HandlerFunc {
 	}
 	user, err := cfg.db.GetUserByAPIKey(r.Context(), APIKey)
 	if err != nil {
-		respondWithError(w, 404, fmt.Sprintf("Not found: %v", err))
+		respondWithError(w, 404, fmt.Sprintf("User Not found: %v", err))
 		return
 	}
 	handler(w, r, user)}

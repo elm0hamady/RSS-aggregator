@@ -55,3 +55,29 @@ func databaseToFeeds(dbFeeds []database.Feed) []Feed {
 	}
 	return feeds
 }
+
+type FeedFollow struct {
+	ID        uuid.UUID `json:"id"`
+	UserID    uuid.UUID `json:"user_id"`
+	FeedID    uuid.UUID `json:"feed_id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+func databaseToFeedFollow(dbFeedFollow database.Feedfollow) FeedFollow {
+	return FeedFollow{
+		ID:        dbFeedFollow.ID,
+		UserID:    dbFeedFollow.UserID,
+		FeedID:    dbFeedFollow.FeedID,
+		CreatedAt: dbFeedFollow.CreatedAt,
+		UpdatedAt: dbFeedFollow.UpdatedAt,
+	}
+}
+
+func databaseToFeedFollows(dbFeedFollows []database.Feedfollow) []FeedFollow {
+	feedfollows := make([]FeedFollow, len(dbFeedFollows))
+	for _, dbFeedFollow := range dbFeedFollows {
+		feedfollows = append(feedfollows, databaseToFeedFollow(dbFeedFollow))
+	}
+	return feedfollows
+}
