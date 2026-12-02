@@ -81,3 +81,39 @@ func databaseToFeedFollows(dbFeedFollows []database.Feedfollow) []FeedFollow {
 	}
 	return feedfollows
 }
+
+type Post struct {
+	ID          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
+	URL         string    `json:"url"`
+	FeedID      uuid.UUID `json:"feed_id"`
+	Description *string    `json:"description"`
+	PublishedAt time.Time `json:"published_at"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+func databaseToPost(dbPost database.Post) Post {
+	var description *string
+	if dbPost.Description.Valid {
+		description = &dbPost.Description.String
+	}
+	return Post{
+		ID:          dbPost.ID,
+		Name:        dbPost.Name,
+		URL:         dbPost.Url,
+		FeedID:      dbPost.FeedID,
+		Description: description,
+		PublishedAt: dbPost.PublishedAt,
+		CreatedAt:   dbPost.CreatedAt,
+		UpdatedAt:   dbPost.UpdatedAt,
+	}
+}
+
+func databaseToPosts(dbPosts []database.Post) []Post {
+	posts := make([]Post, len(dbPosts))
+	for _, dbPost := range dbPosts {
+		posts = append(posts, databaseToPost(dbPost))
+	}
+	return posts
+}

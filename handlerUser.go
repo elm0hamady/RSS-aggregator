@@ -36,3 +36,13 @@ func (cfg *apiconfig) handlerCreateUser(w http.ResponseWriter, r *http.Request) 
 func (cfg *apiconfig) handlergetUser(w http.ResponseWriter, r *http.Request , user database.User) {
 	respondWithJSON(w, 200, databaseToUser(user))
 } 
+
+func (cfg *apiconfig) handlergetFollowedPosts(w http.ResponseWriter, r *http.Request , user database.User) {
+	posts, err := cfg.db.GetFollowedPosts(r.Context(),user.ID)
+	if err != nil {
+		respondWithError(w, 400, fmt.Sprintf("Error fetching followed posts: %v", err))
+		return
+	}
+	
+	respondWithJSON(w, 200, databaseToPosts(posts))
+} 

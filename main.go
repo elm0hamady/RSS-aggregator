@@ -62,6 +62,7 @@ func main() {
 	v1router.Post("/feed_follows", apicnfg.authMiddleware(apicnfg.handlerCreateFeedFollow))
 	v1router.Delete("/feed_follows/{feed_follow_id}", apicnfg.authMiddleware(apicnfg.handlerDeleteFeedFollow))
 	v1router.Get("/feed_follows", apicnfg.authMiddleware(apicnfg.handlerGetFeedFollows))
+	v1router.Get("/posts", apicnfg.authMiddleware(apicnfg.handlergetFollowedPosts))
 	router.Mount("/v1", v1router)
 
 	srv := &http.Server{
