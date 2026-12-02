@@ -10,6 +10,7 @@ import (
 	"github.com/go-chi/cors"
 	"database/sql"
 	"rssagg/internal/database"
+	"time"
 	_ "github.com/lib/pq"
 )
 
@@ -34,10 +35,12 @@ func main() {
 	if eror != nil {
 		log.Fatal("Failed to connect to database:", eror)
 	}
-
+	db := database.New(conn)
 	apicnfg := apiconfig{
-		db: database.New(conn),
+		db: db,
 	}
+
+	go startScraping(db, time.Minute, 10)
 
 	router := chi.NewRouter()	
 	v1router := chi.NewRouter()
@@ -66,8 +69,8 @@ func main() {
 		Handler: router,
 	}
 	log.Printf("Starting server on port %s", port)
-	err := srv.ListenAndServe()
-	if err != nil {
-		log.Fatalf("Server failed to start: %v", err)
+	errr := srv.ListenAndServe()
+	if errr != nil {
+		log.Fatalf("Server failed to start: %v", errr)
 	}
 }

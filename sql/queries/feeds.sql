@@ -5,3 +5,15 @@ RETURNING *;
 
 -- name: GetFeeds :many
 SELECT * FROM feeds;
+
+-- name: GetNextFeedsToFetch :many
+SELECT * FROM feeds
+order by last_fetched asc nulls first
+limit $1;
+
+-- name: UpdateFeedLastFetched :one
+UPDATE feeds
+SET last_fetched = NOW(),
+updated_at = NOW()
+WHERE id = $1
+returning *;
